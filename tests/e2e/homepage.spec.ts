@@ -23,3 +23,34 @@ test("provides recruiter navigation and contact links", async ({ page }) => {
   );
   await expect(page.getByRole("contentinfo")).toContainText("Yahia Ghallale");
 });
+
+test("separates professional experience from selected projects", async ({ page }) => {
+  await page.goto("/");
+
+  const experience = page.locator("#experience");
+  const projects = page.locator("#projects");
+
+  await expect(experience.getByRole("heading", { name: "Experience" })).toBeVisible();
+  await expect(experience).toContainText("Prospecto");
+  await expect(experience).toContainText("GIVI UniBS Motorsport");
+  await expect(projects.getByRole("heading", { name: "Projects" })).toBeVisible();
+  await expect(projects).toContainText("PX4 Flight Log Anomaly Analyzer");
+  await expect(projects).toContainText("Sentinel Geopolitical RAG Platform");
+  await expect(projects).toContainText("Pneumonia X-ray Classifier");
+});
+
+test("keeps evidence inside the corresponding entry", async ({ page }) => {
+  await page.goto("/");
+  const hero = page.locator('[aria-labelledby="hero-title"]');
+  await expect(hero).not.toContainText("19.4 ms");
+  await expect(page.locator("#experience")).toContainText("19.4 ms");
+  await expect(page.locator("#projects")).toContainText("0.940");
+});
+
+test("includes compact about, skills, education, and contact sections", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#about")).toBeVisible();
+  await expect(page.locator("#skills")).toContainText("Robotics & Edge");
+  await expect(page.locator("#education")).toContainText("University of Brescia");
+  await expect(page.locator("#contact")).toContainText("y.ghallale@studenti.unibs.it");
+});
