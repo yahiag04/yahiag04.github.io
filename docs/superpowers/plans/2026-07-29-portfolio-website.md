@@ -32,6 +32,7 @@ portfolio/
 ├── package-lock.json
 ├── playwright.config.ts
 ├── tsconfig.json
+├── vitest.config.ts
 ├── public/
 │   ├── downloads/yahia-ghallale-resume.pdf
 │   ├── favicon.svg
@@ -738,6 +739,7 @@ git commit -m "feat: add accessible portfolio shell"
 ### Task 4: Recruiter-Focused Homepage
 
 **Files:**
+- Create: `vitest.config.ts`
 - Create: `src/components/ExperienceItem.astro`
 - Create: `src/components/ProjectCard.astro`
 - Create: `src/components/ResultMetric.astro`
@@ -755,6 +757,19 @@ git commit -m "feat: add accessible portfolio shell"
 - `SectionHeading` props: `{ eyebrow: string; title: string; description?: string }`.
 
 - [ ] **Step 1: Write failing homepage-structure assertions**
+
+Create a Vitest boundary so unit runs do not collect Playwright specifications:
+
+```ts
+// vitest.config.ts
+import { defineConfig } from "vitest/config";
+
+export default defineConfig({
+  test: {
+    include: ["tests/content/**/*.test.ts"],
+  },
+});
+```
 
 Add:
 
