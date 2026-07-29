@@ -450,6 +450,15 @@ main {
   justify-self: start;
 }
 
+.contact-link:hover {
+  color: var(--paper-raised);
+}
+
+.contact-link:focus-visible {
+  color: var(--paper-raised);
+  outline-color: var(--paper-raised);
+}
+
 body > footer {
   border-top: 1px solid var(--rule);
   color: var(--muted);

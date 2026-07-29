@@ -1,5 +1,27 @@
 import { expect, test } from "@playwright/test";
 
+function relativeLuminance(color: string) {
+  const channels = color.match(/\d+(?:\.\d+)?/g)?.slice(0, 3).map(Number);
+  if (!channels || channels.length !== 3) {
+    throw new Error(`Unsupported color: ${color}`);
+  }
+
+  const [red, green, blue] = channels.map((channel) => {
+    const normalized = channel / 255;
+    return normalized <= 0.04045
+      ? normalized / 12.92
+      : ((normalized + 0.055) / 1.055) ** 2.4;
+  });
+
+  return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+}
+
+function contrastRatio(first: string, second: string) {
+  const lighter = Math.max(relativeLuminance(first), relativeLuminance(second));
+  const darker = Math.min(relativeLuminance(first), relativeLuminance(second));
+  return (lighter + 0.05) / (darker + 0.05);
+}
+
 test("introduces Yahia and his engineering focus", async ({ page }) => {
   await page.goto("/");
   await expect(
@@ -53,4 +75,44 @@ test("includes compact about, skills, education, and contact sections", async ({
   await expect(page.locator("#skills")).toContainText("Robotics & Edge");
   await expect(page.locator("#education")).toContainText("University of Brescia");
   await expect(page.locator("#contact")).toContainText("y.ghallale@studenti.unibs.it");
+});
+
+test("keeps contact hover text high contrast", async ({ page }) => {
+  await page.goto("/");
+  const contact = page.locator("#contact");
+  const email = contact.getByRole("link", { name: "y.ghallale@studenti.unibs.it" });
+  const backgroundColor = await contact.evaluate(
+    (element) => getComputedStyle(element).backgroundColor,
+  );
+
+  await email.hover();
+  const hoverColor = await email.evaluate((element) => getComputedStyle(element).color);
+
+  expect(contrastRatio(hoverColor, backgroundColor)).toBeGreaterThanOrEqual(4.5);
+});
+
+test("uses a high-contrast keyboard focus indicator on the contact link", async ({ page }) => {
+  await page.goto("/");
+  const contact = page.locator("#contact");
+  const email = contact.getByRole("link", { name: "y.ghallale@studenti.unibs.it" });
+  const backgroundColor = await contact.evaluate(
+    (element) => getComputedStyle(element).backgroundColor,
+  );
+
+  await page.keyboard.press("Tab");
+  await email.focus();
+  const focusStyle = await email.evaluate((element) => {
+    const style = getComputedStyle(element);
+    return {
+      isFocusVisible: element.matches(":focus-visible"),
+      outlineColor: style.outlineColor,
+      outlineStyle: style.outlineStyle,
+      outlineWidth: style.outlineWidth,
+    };
+  });
+
+  expect(focusStyle.isFocusVisible).toBe(true);
+  expect(focusStyle.outlineStyle).not.toBe("none");
+  expect(Number.parseFloat(focusStyle.outlineWidth)).toBeGreaterThanOrEqual(3);
+  expect(contrastRatio(focusStyle.outlineColor, backgroundColor)).toBeGreaterThanOrEqual(3);
 });
