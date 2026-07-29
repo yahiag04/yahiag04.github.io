@@ -5,16 +5,19 @@ const cases = [
     path: "/projects/flight-log-anomaly/",
     title: "PX4 Flight Log Anomaly Analyzer",
     evidence: "0.940",
+    githubUrl: "https://github.com/yahiag04/flight-log-anomaly-ml",
   },
   {
     path: "/projects/sentinel/",
     title: "Sentinel Geopolitical RAG Platform",
     evidence: "grounded answers",
+    githubUrl: "https://github.com/yahiag04/Sentinel",
   },
   {
     path: "/projects/pneumonia-classifier/",
     title: "Pneumonia X-ray Classifier",
     evidence: "94.62%",
+    githubUrl: "https://github.com/yahiag04/pneumonia-xray-classifier",
   },
 ];
 
@@ -24,6 +27,11 @@ for (const project of cases) {
     await expect(page.getByRole("heading", { level: 1, name: project.title })).toBeVisible();
     await expect(page.getByText(project.evidence, { exact: false }).first()).toBeVisible();
     await expect(page.getByRole("link", { name: /view.*github/i })).toBeVisible();
+  });
+
+  test(`${project.title} links to its GitHub repository`, async ({ page }) => {
+    await page.goto(project.path);
+    await expect(page.locator(`a[href="${project.githubUrl}"]`)).toHaveCount(1);
   });
 }
 

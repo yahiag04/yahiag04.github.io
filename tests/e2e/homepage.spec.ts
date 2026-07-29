@@ -1,5 +1,12 @@
 import { expect, test } from "@playwright/test";
 
+const expectedLinks = [
+  "mailto:y.ghallale@studenti.unibs.it",
+  "https://linkedin.com/in/yahiaghallale",
+  "https://github.com/yahiag04",
+  "/downloads/yahia-ghallale-resume.pdf",
+];
+
 function relativeLuminance(color: string) {
   const channels = color.match(/\d+(?:\.\d+)?/g)?.slice(0, 3).map(Number);
   if (!channels || channels.length !== 3) {
@@ -44,6 +51,14 @@ test("provides recruiter navigation and contact links", async ({ page }) => {
     "/downloads/yahia-ghallale-resume.pdf",
   );
   await expect(page.getByRole("contentinfo")).toContainText("Yahia Ghallale");
+});
+
+test("links to every recruiter-critical destination", async ({ page }) => {
+  await page.goto("/");
+
+  for (const href of expectedLinks) {
+    expect(await page.locator(`a[href="${href}"]`).count()).toBeGreaterThan(0);
+  }
 });
 
 test("publishes résumé and social metadata", async ({ page, request }) => {
