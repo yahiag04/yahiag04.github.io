@@ -4,7 +4,16 @@ import { site } from "../data/profile";
 
 <nav aria-label="Primary">
   <a class="brand" href="/" aria-label="Yahia Ghallale — home">YG</a>
-  <div class="nav-links">
+  <button
+    class="menu-toggle"
+    type="button"
+    aria-controls="primary-menu"
+    aria-expanded="false"
+    aria-label="Open navigation"
+  >
+    Menu
+  </button>
+  <div id="primary-menu" class="nav-links">
     <a href="/#experience">Experience</a>
     <a href="/#projects">Projects</a>
     <a href="/#about">About</a>
@@ -12,3 +21,32 @@ import { site } from "../data/profile";
     <a href={site.resumePath} download>Résumé</a>
   </div>
 </nav>
+
+<script>
+  const menu = document.querySelector<HTMLElement>("#primary-menu");
+  const menuToggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
+
+  if (menu && menuToggle) {
+    const setMenuOpen = (isOpen: boolean) => {
+      menu.toggleAttribute("data-open", isOpen);
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+    };
+
+    menuToggle.addEventListener("click", () => {
+      setMenuOpen(menuToggle.getAttribute("aria-expanded") !== "true");
+    });
+
+    menu.addEventListener("click", (event) => {
+      if ((event.target as Element).closest("a")) {
+        setMenuOpen(false);
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+      }
+    });
+  }
+</script>

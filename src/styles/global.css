@@ -101,6 +101,10 @@ a:hover {
   gap: 0.75rem 1.25rem;
 }
 
+.menu-toggle {
+  display: none;
+}
+
 .nav-links a,
 .footer-content a {
   font-size: 0.9375rem;
@@ -676,7 +680,6 @@ body > footer {
     width: min(100% - 2.5rem, var(--content-width));
   }
 
-  .site-header nav,
   .footer-content {
     align-items: flex-start;
     flex-direction: column;
@@ -698,27 +701,15 @@ body > footer {
     flex-direction: column;
   }
 
-  .section-heading,
   .compact-section,
   .contact-content,
-  .case-study-meta,
   .case-study-grid,
   .case-study-navigation {
     grid-template-columns: 1fr;
   }
 
-  .section-description {
-    margin-top: 1.25rem;
-  }
-
   .contact-link {
     grid-column: 1;
-  }
-
-  .case-study-meta > div + div {
-    border-left: 0;
-    border-top: 1px solid var(--rule);
-    padding-left: 0;
   }
 
   .case-study-index {
@@ -735,6 +726,15 @@ body > footer {
 }
 
 @media (max-width: 819px) {
+  .section-heading,
+  .case-study-meta {
+    grid-template-columns: 1fr;
+  }
+
+  .section-description {
+    margin-top: 1.25rem;
+  }
+
   .experience-item {
     grid-template-columns: 1fr;
   }
@@ -749,9 +749,86 @@ body > footer {
     grid-template-columns: 1fr;
   }
 
+  .case-study-meta > div + div {
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+    padding-left: 0;
+  }
+
+  .case-study-results {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .case-study-results .result-metric {
+    min-width: 0;
+  }
+
+  .case-study-results-note {
+    grid-column: 1 / -1;
+  }
+
   .education-item {
     gap: 0.5rem;
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 759px) {
+  .site-header nav {
+    align-items: center;
+    flex-direction: row;
+    flex-wrap: wrap;
+    min-height: 4.5rem;
+    padding-block: 0;
+  }
+
+  .menu-toggle {
+    align-items: center;
+    background: transparent;
+    border: 1px solid var(--rule);
+    color: var(--ink);
+    display: inline-flex;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 700;
+    justify-content: center;
+    margin-left: auto;
+    min-height: 2.75rem;
+    padding-inline: 0.9rem;
+  }
+
+  .nav-links {
+    align-items: stretch;
+    display: none;
+    flex-basis: 100%;
+    flex-direction: column;
+    gap: 0;
+    padding-block: 0.5rem 1rem;
+    width: 100%;
+  }
+
+  .nav-links[data-open] {
+    display: flex;
+  }
+
+  .nav-links a {
+    align-items: center;
+    display: flex;
+    min-height: 2.75rem;
+    padding-inline: 0.25rem;
+  }
+}
+
+@media (max-width: 479px) {
+  a,
+  button {
+    min-height: 2.75rem;
+  }
+
+  a {
+    align-items: center;
+    display: inline-flex;
   }
 }
 
