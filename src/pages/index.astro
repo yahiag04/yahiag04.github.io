@@ -1,18 +1,12 @@
 ---
-import "../styles/global.css";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { hero } from "../data/profile";
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <title>Yahia Ghallale — Applied AI Engineer</title>
-  </head>
-  <body>
-    <main>
-      <p>Applied AI · Computer Vision · Edge Systems</p>
-      <h1>I build intelligent systems that work in the real world.</h1>
-    </main>
-  </body>
-</html>
+<BaseLayout>
+  <section aria-labelledby="hero-title">
+    <p>{hero.eyebrow}</p>
+    <h1 id="hero-title">{hero.title}</h1>
+    <p>{hero.introduction}</p>
+  </section>
+</BaseLayout>
