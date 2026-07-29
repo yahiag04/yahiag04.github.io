@@ -27,6 +27,13 @@ for (const project of cases) {
   });
 }
 
+test("publishes project structured data", async ({ page }) => {
+  await page.goto("/projects/flight-log-anomaly/");
+  expect(await page.locator('script[type="application/ld+json"]').textContent()).toContain(
+    '"@type":"SoftwareSourceCode"',
+  );
+});
+
 test("keeps pneumonia metric provenance beside the hero results", async ({ page }) => {
   await page.goto("/projects/pneumonia-classifier/");
 

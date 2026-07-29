@@ -8,12 +8,14 @@ interface Props {
   title?: string;
   description?: string;
   image?: string;
+  structuredData?: Record<string, unknown>;
 }
 
 const {
   title = site.title,
   description = site.description,
   image = "/og/yahia-ghallale-portfolio.png",
+  structuredData,
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.url);
 const socialImage = new URL(image, site.url);
@@ -37,6 +39,15 @@ const socialImage = new URL(image, site.url);
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImage} />
+    {
+      structuredData && (
+        <script
+          is:inline
+          type="application/ld+json"
+          set:html={JSON.stringify(structuredData)}
+        />
+      )
+    }
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>

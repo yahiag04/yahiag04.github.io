@@ -12,9 +12,26 @@ import {
   skills,
 } from "../data/profile";
 import BaseLayout from "../layouts/BaseLayout.astro";
+
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Yahia Ghallale",
+  url: "https://yahiaghallale.com",
+  jobTitle: "Applied AI & Computer Vision Engineer",
+  email: "mailto:y.ghallale@studenti.unibs.it",
+  sameAs: [
+    "https://linkedin.com/in/yahiaghallale",
+    "https://github.com/yahiag04",
+  ],
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "University of Brescia",
+  },
+};
 ---
 
-<BaseLayout>
+<BaseLayout structuredData={personSchema}>
   <section class="hero container" aria-labelledby="hero-title">
     <div class="hero-content">
       <p class="eyebrow">{hero.eyebrow}</p>

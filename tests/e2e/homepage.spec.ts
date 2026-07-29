@@ -46,6 +46,25 @@ test("provides recruiter navigation and contact links", async ({ page }) => {
   await expect(page.getByRole("contentinfo")).toContainText("Yahia Ghallale");
 });
 
+test("publishes résumé and social metadata", async ({ page, request }) => {
+  await page.goto("/");
+  expect((await request.get("/downloads/yahia-ghallale-resume.pdf")).ok()).toBe(true);
+  expect((await request.get("/robots.txt")).ok()).toBe(true);
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+    "content",
+    "https://yahiaghallale.com/og/yahia-ghallale-portfolio.png",
+  );
+  expect(await page.locator('script[type="application/ld+json"]').textContent()).toContain(
+    '"@type":"Person"',
+  );
+});
+
+test("provides a useful not-found page", async ({ page }) => {
+  await page.goto("/missing-project");
+  await expect(page.getByRole("heading", { name: /page not found/i })).toBeVisible();
+  await expect(page.getByRole("link", { name: /back to selected work/i })).toBeVisible();
+});
+
 test("separates professional experience from selected projects", async ({ page }) => {
   await page.goto("/");
 

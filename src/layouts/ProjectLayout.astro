@@ -14,9 +14,26 @@ interface Props {
 
 const { project, previous, next } = Astro.props;
 const { title, summary, year, role, githubUrl, technologies, metrics, metricsNote } = project.data;
+const projectSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  name: title,
+  description: summary,
+  programmingLanguage: technologies,
+  codeRepository: githubUrl,
+  creator: {
+    "@type": "Person",
+    name: "Yahia Ghallale",
+    url: "https://yahiaghallale.com",
+  },
+};
 ---
 
-<BaseLayout title={`${title} — Yahia Ghallale`} description={summary}>
+<BaseLayout
+  title={`${title} — Yahia Ghallale`}
+  description={summary}
+  structuredData={projectSchema}
+>
   <article class="case-study">
     <header class="case-study-hero">
       <div class="container">
