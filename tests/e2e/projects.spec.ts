@@ -26,3 +26,15 @@ for (const project of cases) {
     await expect(page.getByRole("link", { name: /view.*github/i })).toBeVisible();
   });
 }
+
+test("keeps pneumonia metric provenance beside the hero results", async ({ page }) => {
+  await page.goto("/projects/pneumonia-classifier/");
+
+  const results = page.getByLabel("Pneumonia X-ray Classifier results");
+
+  await expect(results).toContainText("0.941");
+  await expect(results).toContainText("94.62%");
+  await expect(results).toContainText(
+    "Résumé-backed project-level results; architecture and dataset split not specified.",
+  );
+});

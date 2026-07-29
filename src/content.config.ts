@@ -22,6 +22,7 @@ const projects = defineCollection({
         }),
       )
       .default([]),
+    metricsNote: z.string().optional(),
     order: z.number().int().positive(),
     featured: z.boolean().default(true),
   }),

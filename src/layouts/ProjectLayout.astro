@@ -13,7 +13,7 @@ interface Props {
 }
 
 const { project, previous, next } = Astro.props;
-const { title, summary, year, role, githubUrl, technologies, metrics } = project.data;
+const { title, summary, year, role, githubUrl, technologies, metrics, metricsNote } = project.data;
 ---
 
 <BaseLayout title={`${title} — Yahia Ghallale`} description={summary}>
@@ -53,6 +53,7 @@ const { title, summary, year, role, githubUrl, technologies, metrics } = project
           metrics.length > 0 && (
             <div class="case-study-results" aria-label={`${title} results`}>
               {metrics.map((metric) => <ResultMetric metric={metric} />)}
+              {metricsNote && <p class="case-study-results-note">{metricsNote}</p>}
             </div>
           )
         }
