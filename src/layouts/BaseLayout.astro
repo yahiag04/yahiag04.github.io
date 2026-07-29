@@ -2,6 +2,7 @@
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import { site } from "../data/profile";
+import { serializeStructuredData } from "../utils/serializeStructuredData";
 import "../styles/global.css";
 
 interface Props {
@@ -44,7 +45,7 @@ const socialImage = new URL(image, site.url);
         <script
           is:inline
           type="application/ld+json"
-          set:html={JSON.stringify(structuredData)}
+          set:html={serializeStructuredData(structuredData)}
         />
       )
     }

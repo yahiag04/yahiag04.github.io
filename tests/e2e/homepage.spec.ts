@@ -60,7 +60,8 @@ test("publishes résumé and social metadata", async ({ page, request }) => {
 });
 
 test("provides a useful not-found page", async ({ page }) => {
-  await page.goto("/missing-project");
+  const response = await page.goto("/missing-project");
+  expect(response?.status()).toBe(404);
   await expect(page.getByRole("heading", { name: /page not found/i })).toBeVisible();
   await expect(page.getByRole("link", { name: /back to selected work/i })).toBeVisible();
 });
