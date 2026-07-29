@@ -10,7 +10,9 @@ const pages = [
 
 for (const path of pages) {
   test(`${path} has no automated WCAG A or AA violations`, async ({ page }) => {
-    await page.goto(path);
+    const response = await page.goto(path);
+    expect(response?.ok()).toBe(true);
+
     const results = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
       .analyze();
