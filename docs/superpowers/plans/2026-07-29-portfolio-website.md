@@ -123,7 +123,7 @@ Use this package manifest:
     "@axe-core/playwright": "^4.12.1",
     "@playwright/test": "^1.62.0",
     "sharp": "^0.35.3",
-    "typescript": "^7.0.2",
+    "typescript": "^6.0.3",
     "vitest": "^4.1.10"
   }
 }
@@ -211,7 +211,12 @@ export default defineConfig({
   },
   webServer: {
     command: "npm run dev -- --host 127.0.0.1 --port 4321",
-    url: "http://127.0.0.1:4321",
+    // Astro 7 auto-backgrounds dev servers in agent environments; keep
+    // Playwright's server process in the foreground.
+    env: { ...process.env, ASTRO_DEV_BACKGROUND: "1" },
+    // The root route is intentionally absent during the RED phase, so wait
+    // for Astro's Vite client instead of requiring `/` to return 2xx.
+    url: "http://127.0.0.1:4321/@vite/client",
     reuseExistingServer: !process.env.CI,
   },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
