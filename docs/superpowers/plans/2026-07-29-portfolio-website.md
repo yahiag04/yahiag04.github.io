@@ -163,6 +163,7 @@ dist/
 playwright-report/
 test-results/
 .DS_Store
+.worktrees/
 .superpowers/
 ```
 
