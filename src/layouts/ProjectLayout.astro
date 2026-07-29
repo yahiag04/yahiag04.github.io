@@ -1,0 +1,101 @@
+---
+import type { CollectionEntry } from "astro:content";
+import ResultMetric from "../components/ResultMetric.astro";
+import TechTag from "../components/TechTag.astro";
+import BaseLayout from "./BaseLayout.astro";
+
+type ProjectEntry = CollectionEntry<"projects">;
+
+interface Props {
+  project: ProjectEntry;
+  previous?: ProjectEntry;
+  next?: ProjectEntry;
+}
+
+const { project, previous, next } = Astro.props;
+const { title, summary, year, role, githubUrl, technologies, metrics } = project.data;
+---
+
+<BaseLayout title={`${title} — Yahia Ghallale`} description={summary}>
+  <article class="case-study">
+    <header class="case-study-hero">
+      <div class="container">
+        <nav class="case-study-breadcrumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/#projects">Projects</a>
+        </nav>
+
+        <p class="eyebrow">Project case study · {year}</p>
+        <h1>{title}</h1>
+        <p class="case-study-summary">{summary}</p>
+
+        <dl class="case-study-meta">
+          <div>
+            <dt>Role</dt>
+            <dd>{role}</dd>
+          </div>
+          <div>
+            <dt>Year</dt>
+            <dd>{year}</dd>
+          </div>
+          <div>
+            <dt>Technologies</dt>
+            <dd>
+              <span class="tech-tags" aria-label={`${title} technologies`}>
+                {technologies.map((technology) => <TechTag label={technology} />)}
+              </span>
+            </dd>
+          </div>
+        </dl>
+
+        {
+          metrics.length > 0 && (
+            <div class="case-study-results" aria-label={`${title} results`}>
+              {metrics.map((metric) => <ResultMetric metric={metric} />)}
+            </div>
+          )
+        }
+
+        <a class="button button-primary case-study-action" href={githubUrl}>
+          View project on GitHub
+        </a>
+      </div>
+    </header>
+
+    <div class="case-study-content section-rule">
+      <div class="container case-study-grid">
+        <p class="case-study-index" aria-hidden="true">Case / {String(project.data.order).padStart(2, "0")}</p>
+        <div class="prose">
+          <slot />
+        </div>
+      </div>
+    </div>
+
+    <footer class="case-study-footer section-rule">
+      <div class="container">
+        <nav class="case-study-navigation" aria-label="Project navigation">
+          {
+            previous ? (
+              <a class="case-study-navigation-link" href={`/projects/${previous.id}/`}>
+                <span>Previous project</span>
+                <strong>{previous.data.title}</strong>
+              </a>
+            ) : (
+              <span aria-hidden="true" />
+            )
+          }
+          {
+            next && (
+              <a class="case-study-navigation-link case-study-navigation-next" href={`/projects/${next.id}/`}>
+                <span>Next project</span>
+                <strong>{next.data.title}</strong>
+              </a>
+            )
+          }
+        </nav>
+        <a class="case-study-back-link" href="/#projects">Back to selected projects</a>
+      </div>
+    </footer>
+  </article>
+</BaseLayout>
