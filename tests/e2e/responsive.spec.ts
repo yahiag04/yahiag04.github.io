@@ -16,13 +16,32 @@ test("mobile navigation is accessible and closes after selection", async ({ page
   await expect(menuToggle).toHaveAccessibleName("Open navigation");
 });
 
-test("mobile navigation closes when Escape is pressed", async ({ page }) => {
+test("Escape closes mobile navigation and restores focus to the toggle", async ({ page }) => {
   await page.goto("/");
   const button = page.getByRole("button", { name: "Open navigation" });
   await button.click();
+  const menuToggle = page.locator(".menu-toggle");
+  const projectsLink = page.getByRole("link", { name: "Projects" });
+  await projectsLink.focus();
+  await expect(projectsLink).toBeFocused();
   await page.keyboard.press("Escape");
-  await expect(button).toHaveAttribute("aria-expanded", "false");
-  await expect(button).toHaveAccessibleName("Open navigation");
+  await expect(menuToggle).toHaveAttribute("aria-expanded", "false");
+  await expect(menuToggle).toHaveAccessibleName("Open navigation");
+  await expect(menuToggle).toBeFocused();
+});
+
+test("mobile primary links remain visible without JavaScript", async ({ browser }) => {
+  const context = await browser.newContext({
+    javaScriptEnabled: false,
+    viewport: { width: 390, height: 844 },
+  });
+  const page = await context.newPage();
+
+  await page.goto("/");
+  await expect(page.getByRole("link", { name: "Projects" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Open navigation" })).toBeHidden();
+
+  await context.close();
 });
 
 for (const width of [320, 390, 768, 1280, 1440]) {

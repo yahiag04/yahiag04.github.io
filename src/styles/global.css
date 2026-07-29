@@ -783,7 +783,7 @@ body > footer {
     padding-block: 0;
   }
 
-  .menu-toggle {
+  .site-header nav[data-js-menu] .menu-toggle {
     align-items: center;
     background: transparent;
     border: 1px solid var(--rule);
@@ -798,7 +798,7 @@ body > footer {
     padding-inline: 0.9rem;
   }
 
-  .nav-links {
+  .site-header nav[data-js-menu] .nav-links {
     align-items: stretch;
     display: none;
     flex-basis: 100%;
@@ -808,7 +808,7 @@ body > footer {
     width: 100%;
   }
 
-  .nav-links[data-open] {
+  .site-header nav[data-js-menu] .nav-links[data-open] {
     display: flex;
   }
 

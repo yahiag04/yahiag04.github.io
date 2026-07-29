@@ -25,12 +25,19 @@ import { site } from "../data/profile";
 <script>
   const menu = document.querySelector<HTMLElement>("#primary-menu");
   const menuToggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
+  const navigation = menu?.closest<HTMLElement>("nav");
 
-  if (menu && menuToggle) {
-    const setMenuOpen = (isOpen: boolean) => {
+  if (menu && menuToggle && navigation) {
+    navigation.toggleAttribute("data-js-menu", true);
+
+    const setMenuOpen = (isOpen: boolean, restoreFocus = false) => {
       menu.toggleAttribute("data-open", isOpen);
       menuToggle.setAttribute("aria-expanded", String(isOpen));
       menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+
+      if (restoreFocus) {
+        menuToggle.focus();
+      }
     };
 
     menuToggle.addEventListener("click", () => {
@@ -44,8 +51,8 @@ import { site } from "../data/profile";
     });
 
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") {
-        setMenuOpen(false);
+      if (event.key === "Escape" && menu.hasAttribute("data-open")) {
+        setMenuOpen(false, true);
       }
     });
   }
