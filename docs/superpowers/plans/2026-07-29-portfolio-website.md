@@ -1162,9 +1162,10 @@ test("publishes résumé and social metadata", async ({ page, request }) => {
     "content",
     "https://yahiaghallale.com/og/yahia-ghallale-portfolio.png",
   );
-  await expect(page.locator('script[type="application/ld+json"]')).toContainText(
-    '"@type":"Person"',
-  );
+  const personJsonLd = await page
+    .locator('script[type="application/ld+json"]')
+    .textContent();
+  expect(personJsonLd).toContain('"@type":"Person"');
 });
 
 test("provides a useful not-found page", async ({ page }) => {
@@ -1175,9 +1176,10 @@ test("provides a useful not-found page", async ({ page }) => {
 
 test("publishes project structured data", async ({ page }) => {
   await page.goto("/projects/flight-log-anomaly/");
-  await expect(page.locator('script[type="application/ld+json"]')).toContainText(
-    '"@type":"SoftwareSourceCode"',
-  );
+  const projectJsonLd = await page
+    .locator('script[type="application/ld+json"]')
+    .textContent();
+  expect(projectJsonLd).toContain('"@type":"SoftwareSourceCode"');
 });
 ```
 
