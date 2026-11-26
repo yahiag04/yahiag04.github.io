@@ -2,6 +2,7 @@
 import type { CollectionEntry } from "astro:content";
 import ResultMetric from "../components/ResultMetric.astro";
 import TechTag from "../components/TechTag.astro";
+import { site } from "../data/profile";
 import BaseLayout from "./BaseLayout.astro";
 
 type ProjectEntry = CollectionEntry<"projects">;
@@ -24,7 +25,7 @@ const projectSchema = {
   creator: {
     "@type": "Person",
     name: "Yahia Ghallale",
-    url: "https://yahiaghallale.com",
+    url: site.url,
   },
 };
 ---

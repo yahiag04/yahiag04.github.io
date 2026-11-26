@@ -67,7 +67,7 @@ test("publishes résumé and social metadata", async ({ page, request }) => {
   expect((await request.get("/robots.txt")).ok()).toBe(true);
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
     "content",
-    "https://yahiaghallale.com/og/yahia-ghallale-portfolio.png",
+    "https://yahiag04.github.io/og/yahia-ghallale-portfolio.png",
   );
   expect(await page.locator('script[type="application/ld+json"]').textContent()).toContain(
     '"@type":"Person"',

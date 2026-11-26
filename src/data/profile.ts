@@ -28,7 +28,7 @@ export const site = {
   title: "Yahia Ghallale — Applied AI & Computer Vision Engineer",
   description:
     "Applied AI and software engineer building real-time computer vision, edge inference, robotics, and autonomous-system tools.",
-  url: "https://yahiaghallale.com",
+  url: "https://yahiag04.github.io",
   email: "y.ghallale@studenti.unibs.it",
   resumePath: "/downloads/yahia-ghallale-resume.pdf",
 } as const;

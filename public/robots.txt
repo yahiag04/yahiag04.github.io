@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://yahiaghallale.com/sitemap-index.xml
+Sitemap: https://yahiag04.github.io/sitemap-index.xml
