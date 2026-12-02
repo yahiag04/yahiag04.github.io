@@ -17,15 +17,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-          cache: npm
-      - run: npm ci
-      - run: npm run build
+      - run: mkdir _site && cp index.html resume.pdf favicon.svg robots.txt _site/
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: dist/client
+          path: _site
 
   deploy:
     needs: build
